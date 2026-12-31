@@ -1,8 +1,10 @@
-# Active Directory Home Lab
+# Active Directory and Entra ID Home Lab
 
-A Windows Server lab for practising IT support and Active Directory administration. Work in progress.
+A lab for practising IT support and account administration, both on-premises (Windows Server) and in the cloud (Microsoft Entra ID). Work in progress.
 
 ## Environment
+
+### On-premises
 
 | Item | Detail |
 |---|---|
@@ -15,13 +17,29 @@ A Windows Server lab for practising IT support and Active Directory administrati
 | Network | VirtualBox internal network (`lab`), isolated |
 | Server IP | 192.168.10.10 /24 (static) |
 
+### Cloud
+
+| Item | Detail |
+|---|---|
+| Service | Microsoft Entra ID Free (personal test tenant) |
+| Managed in | Azure portal |
+
 ## Completed
 
 - Installed Windows Server in a virtual machine
 - Renamed the server and set a static IP
 - Promoted DC01 to domain controller for `lab.internal`
 - Created a `Staff` organisational unit, a test user and an `IT Support` group
-- Practised account support tasks: see [Ticket 001](tickets/001-account-tasks.md)
+- Created a test user and an `IT Support` security group in Entra ID
+- Reset, disabled and re-enabled accounts on both platforms
+- Checked the Entra ID audit log to confirm each change
+
+## Tickets
+
+| Ticket | Platform |
+|---|---|
+| [001: User account tasks](tickets/001-account-tasks.md) | Active Directory |
+| [002: User account tasks in Entra ID](tickets/002-entra-account-tasks.md) | Microsoft Entra ID |
 
 ## Problems I hit
 
@@ -29,6 +47,7 @@ A Windows Server lab for practising IT support and Active Directory administrati
 |---|---|---|
 | Server kept its default `WIN-` name | The rename had not been applied | Ran `Rename-Computer -NewName "DC01" -Restart` in PowerShell and checked with `hostname` |
 | Internal Network was not listed in VirtualBox | The option did not appear in the settings window | Shut down the VM and ran `VBoxManage modifyvm "DC01" --nic1 intnet --intnet1 lab` on the host |
+| Temporary password was visible in a screenshot | The reset panel shows it on screen | Reset the password again and published only a cropped image |
 
 ## Screenshots
 
